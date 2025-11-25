@@ -1,0 +1,28 @@
+﻿# Configuracao do Backend com OAuth2
+server:
+  port: 8080
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          auth-server:
+            client-id: teste
+            client-secret: 123456
+            authorization-grant-type: password
+            scope: read,write
+        provider:
+          auth-server:
+            token-uri: http://localhost:8082/auth-server/oauth/token
+            user-info-uri: http://localhost:8082/auth-server/oauth/check_token
+            user-name-attribute: user_name
+
+# Configuracao de recursos protegidos (tokens opacos)
+security:
+  oauth2:
+    resource:
+      opaque-token:
+        introspection-uri: http://localhost:8082/auth-server/oauth/check_token
+        client-id: teste
+        client-secret: 123456
